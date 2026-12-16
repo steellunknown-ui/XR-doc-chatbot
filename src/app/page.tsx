@@ -9,9 +9,9 @@ interface ChatMessage {
 }
 
 const MODELS = [
+  { id: "nvidia/nemotron-3-ultra-550b-a55b:free", label: "Nemotron 3 Ultra 550B (Free)" },
   { id: "openai/gpt-oss-20b:free", label: "GPT-OSS 20B (Free)" },
   { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B (Free)" },
-  { id: "qwen/qwen-2.5-72b-instruct:free", label: "Qwen 2.5 72B (Free)" },
 ];
 
 export default function HomePage() {

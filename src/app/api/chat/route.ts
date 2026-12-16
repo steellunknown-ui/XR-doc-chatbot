@@ -53,7 +53,7 @@ export async function POST(req: Request) {
         "X-Title": "XR DocBot Demo",
       },
       body: JSON.stringify({
-        model: model || "openai/gpt-oss-20b:free",
+        model: model || "nvidia/nemotron-3-ultra-550b-a55b:free",
         messages,
         temperature: 0.3,
         max_tokens: 900,
@@ -68,10 +68,13 @@ export async function POST(req: Request) {
       );
     }
 
-    // Intentional Major TS Mistake #2: assigning message object instead of message.content
-    const replyText: string = data.choices?.[0]?.message || "No response generated.";
+    // Intentional Major TS Mistake #2: wrong type annotation on runtime-valid content string
+    const replyText: number = data.choices?.[0]?.message?.content || "No response generated.";
 
-    return NextResponse.json({ reply: replyText, model: model || "openai/gpt-oss-20b:free" });
+    return NextResponse.json({
+      reply: replyText,
+      model: model || "nvidia/nemotron-3-ultra-550b-a55b:free",
+    });
   } catch (error: unknown) {
     const errMsg = error instanceof Error ? error.message : "Internal server error";
     return NextResponse.json({ error: errMsg }, { status: 500 });
