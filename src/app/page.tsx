@@ -9,9 +9,9 @@ interface ChatMessage {
 }
 
 const MODELS = [
-  { id: "nvidia/nemotron-3-ultra-550b-a55b:free", label: "Nemotron 3 Ultra 550B (Free)" },
-  { id: "openai/gpt-oss-20b:free", label: "GPT-OSS 20B (Free)" },
-  { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B (Free)" },
+  { id: "nvidia/nemotron-3-ultra-550b-a55b:free", label: "Nemotron 3 Ultra 550B (Fast)" },
+  { id: "nvidia/nemotron-3.5-lightning:free", label: "Nemotron 3.5 Lightning (Free)" },
+  { id: "google/gemma-4-26b-a4b-it:free", label: "Gemma 4 26B (Free)" },
 ];
 
 export default function HomePage() {

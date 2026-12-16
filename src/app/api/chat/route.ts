@@ -57,6 +57,7 @@ export async function POST(req: Request) {
         messages,
         temperature: 0.3,
         max_tokens: 900,
+        reasoning: { effort: "minimal", exclude: true },
       }),
     });
 
