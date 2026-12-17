@@ -1,12 +1,5 @@
-import fs from 'fs';
-if (!fs.existsSync('public')) {
-  fs.mkdirSync('public');
-  fs.writeFileSync('public/.keep', '');
-}
 import type { Metadata } from "next";
 import "./globals.css";
-
-export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: "XR DocBot — OpenRouter Document AI Chatbot",
