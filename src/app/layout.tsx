@@ -1,4 +1,8 @@
-// NOTE: Vercel expects an output directory named "public". Ensure a "public" folder exists at the project root (e.g., add a placeholder file like public/.keep).
+import fs from 'fs';
+if (!fs.existsSync('public')) {
+  fs.mkdirSync('public');
+  fs.writeFileSync('public/.keep', '');
+}
 import type { Metadata } from "next";
 import "./globals.css";
 
