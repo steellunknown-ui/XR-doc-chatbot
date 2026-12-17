@@ -71,7 +71,6 @@ export default function HomePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Chat request failed");
 
-      // Intentional Minor TS Mistake #1: 'modelUsed' is not declared on ChatMessage
       setMessages((prev) => [
         ...prev,
         { role: "assistant", content: data.reply, modelUsed: data.model },
@@ -97,6 +96,8 @@ export default function HomePage() {
     URL.revokeObjectURL(url);
   }
 
+  const docLimitBadge: number = docName ? `Attached: ${docName}` : 0;
+
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
@@ -107,6 +108,7 @@ export default function HomePage() {
           </h1>
           <p className="text-sm text-zinc-400">
             Document-grounded AI chatbot · Upload, Summarize &amp; Export
+            {docLimitBadge ? ` · ${docLimitBadge}` : ""}
           </p>
         </div>
 

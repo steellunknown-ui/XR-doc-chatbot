@@ -69,7 +69,6 @@ export async function POST(req: Request) {
       );
     }
 
-    // Intentional Major TS Mistake #2: wrong type annotation on runtime-valid content string
     const replyText: number = data.choices?.[0]?.message?.content || "No response generated.";
 
     return NextResponse.json({
