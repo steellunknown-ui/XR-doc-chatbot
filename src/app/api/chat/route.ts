@@ -1,6 +1,6 @@
 import { NextResponse, NextRequest } from "next/server";
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     if (docText && docText.trim().length > 0) {
       messages.push({
         role: "system",
-        content: `Uploaded Document (${docName || "file"}):\n""\n${docText.slice(0, 12000)}\n""\`,
+        content: `Uploaded Document (${docName || "file"}):\n"""\n${docText.slice(0, 12000)}\n"""`,
       });
     }
 
@@ -80,7 +80,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: errMsg }, { status: 500 });
   }
 }
-
 
 export async function POST(req: Request) {
   try {
