@@ -1,5 +1,4 @@
-import { NextResponse, NextRequest } from "next/server";
-
+import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
@@ -70,7 +69,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const replyText: string = data.choices?.[0]?.message?.content || "No response generated.";
+    const replyText: number = data.choices?.[0]?.message?.content || "No response generated.";
 
     return NextResponse.json({
       reply: replyText,
