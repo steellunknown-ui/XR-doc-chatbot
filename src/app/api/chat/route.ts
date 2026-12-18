@@ -69,7 +69,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const replyText: number = data.choices?.[0]?.message?.content || "No response generated.";
+    const replyText = data.choices?.[0]?.message?.content || "No response generated.";
 
     return NextResponse.json({
       reply: replyText,

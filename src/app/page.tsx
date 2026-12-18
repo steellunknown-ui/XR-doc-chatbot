@@ -96,7 +96,7 @@ export default function HomePage() {
     URL.revokeObjectURL(url);
   }
 
-  const docLimitBadge: number = docName ? `Attached: ${docName}` : 0;
+  const docLimitBadge = docName ? `Attached: ${docName}` : "";
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 space-y-6">
